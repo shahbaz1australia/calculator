@@ -12,6 +12,9 @@ def divide(x, y):
         raise ValueError("Cannot divide by zero!")
     return x / y
 
+def power(x, y):
+    return x ** y
+
 def get_number(prompt):
     while True:
         try:
@@ -27,7 +30,8 @@ def display_menu():
     print("2. Subtraction (-)")
     print("3. Multiplication (*)")
     print("4. Division (/)")
-    print("5. Exit")
+    print("5. Power (^)")
+    print("6. Exit")
     print("="*40)
 
 def main():
@@ -37,14 +41,14 @@ def main():
         display_menu()
 
         try:
-            choice = input("Enter your choice (1-5): ").strip()
+            choice = input("Enter your choice (1-6): ").strip()
 
-            if choice == '5':
+            if choice == '6':
                 print("\nThank you for using the calculator. Goodbye!")
                 break
 
-            if choice not in ['1', '2', '3', '4']:
-                print("Invalid choice! Please select a number between 1-5.")
+            if choice not in ['1', '2', '3', '4', '5']:
+                print("Invalid choice! Please select a number between 1-6.")
                 continue
 
             num1 = get_number("Enter first number: ")
@@ -54,7 +58,8 @@ def main():
                 '1': (add, '+'),
                 '2': (subtract, '-'),
                 '3': (multiply, '*'),
-                '4': (divide, '/')
+                '4': (divide, '/'),
+                '5': (power, '^')
             }
 
             operation_func, operation_symbol = operations[choice]
